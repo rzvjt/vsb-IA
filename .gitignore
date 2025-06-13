@@ -1,0 +1,21 @@
+# Build output
+build/
+cmake-build-*/
+out/
+compile_commands.json
+
+# Python
+.venv/
+.pyenv/
+__pycache__/
+.ipynb_checkpoints/
+
+# MNIST download and the trained model (recreated by the notebook)
+data/
+
+# Editors / IDEs
+.vscode/
+.idea/
+.vs/
+*.user
+*.swp
