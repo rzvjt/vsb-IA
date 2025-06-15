@@ -42,7 +42,7 @@ int main() {
     cv::Mat centres = labelObjects(original, indexed, colors, centreLabels);
     for (size_t i = 1; i <= count; ++i) {
         const RawMoments rawMoments = calculateRawMoments(original, indexed, i);
-        const cv::Point centre(3 * rawMoments.m10 / rawMoments.m00, 3 * rawMoments.m01 / rawMoments.m00);
+        const cv::Point centre(2 * rawMoments.m10 / rawMoments.m00, 2 * rawMoments.m01 / rawMoments.m00);
         cv::drawMarker(centres, centre, cv::Scalar(0, 0, 0), cv::MARKER_CROSS, 10, 2);
     }
     show("Centres of mass", centres);

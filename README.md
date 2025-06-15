@@ -36,7 +36,7 @@ sudo dnf install gcc-c++ cmake ninja-build opencv-devel
 
 `ninja-build` is optional: leave out `-G Ninja` below to use Make instead.
 
-For the notebook, a Python virtual environment (see the notes in [requirements.txt](requirements.txt)):
+For the notebook, a Python virtual environment; the CPU-only PyTorch build is much smaller than the default CUDA one and plenty for LeNet:
 
 ```sh
 python3 -m venv .venv
@@ -126,7 +126,7 @@ Notebook: [`deep_neural_network.ipynb`](notebooks/deep_neural_network.ipynb). Le
 
 ### Histogram of Oriented Gradients
 
-Program: [`hog`](src/hog.cpp). Sobel gradients, 9-bin orientation histograms over 8×8 cells, then 2×2-cell blocks concatenated into 36 bins and L2-normalized (`test03.png`). The histograms are drawn as rows of bins, one row per row of cells or blocks, enlarged 5×.
+Program: [`hog`](src/hog.cpp). Sobel gradients, 9-bin orientation histograms over 8×8 cells, then 2×2-cell blocks concatenated into 36 bins and L2-normalized (`test03.png`). The histograms are drawn as rows of bins, one row per row of cells or blocks, enlarged 3×.
 
 | input | gradient magnitudes |
 | :---: | :---: |
@@ -142,7 +142,7 @@ Program: [`hog`](src/hog.cpp). Sobel gradients, 9-bin orientation histograms ove
 
 ### Background subtraction (MOG)
 
-Program: [`mog`](src/mog.cpp). Per-pixel mixture of 3 Gaussians over the grayscale video `street.mpg`, updated every frame; pixels that do not match a likely background Gaussian are foreground. The program plays the whole video (`q` quits); the saved images are frame 300.
+Program: [`mog`](src/mog.cpp). Per-pixel mixture of 3 Gaussians over the grayscale video `street.mpg`, updated every frame; pixels that do not match a likely background Gaussian are foreground. The program plays the whole video (`q` quits); the saved images are frame 300, at half size.
 
 | frame 300 | foreground mask |
 | :---: | :---: |

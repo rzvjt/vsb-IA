@@ -155,8 +155,12 @@ int main() {
         cv::cvtColor(frame, gray, cv::COLOR_BGR2GRAY);
         cv::Mat segmented = updateGaussianMixtures(gray, mixtures);
         if (frameIdx == SNAPSHOT_FRAME) {
-            show("Original", frame);
-            show("Foreground mask", segmented);
+            // Saved at half size, to keep results/ small.
+            cv::Mat frameSmall, segmentedSmall;
+            cv::resize(frame, frameSmall, cv::Size(), 0.5, 0.5, cv::INTER_AREA);
+            cv::resize(segmented, segmentedSmall, cv::Size(), 0.5, 0.5, cv::INTER_NEAREST);
+            show("Original", frameSmall);
+            show("Foreground mask", segmentedSmall);
             if (noWait()) break;
         } else {
             cv::imshow("Original", frame);

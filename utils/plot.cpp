@@ -69,7 +69,10 @@ cv::Mat labelObjects(
     cv::resize(color, result, cv::Size(), scale, scale, cv::INTER_NEAREST);
     for (size_t i = 0; i < labels.size() && i < colors.size(); ++i) {
         const cv::Point2d centre = objectCentroid(indexed, i + 1) * scale;
-        putOutlinedText(result, labels[i], cv::Point(centre.x + 8, centre.y - 8), 0.4, cv::Scalar(0, 0, 0));
+        int baseline = 0;
+        const cv::Size size = cv::getTextSize(labels[i], cv::FONT_HERSHEY_SIMPLEX, 0.4, 1, &baseline);
+        const cv::Point origin(centre.x - size.width / 2, centre.y - 6);
+        putOutlinedText(result, labels[i], origin, 0.4, cv::Scalar(0, 0, 0));
     }
     return result;
 }

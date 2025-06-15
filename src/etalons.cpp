@@ -87,6 +87,6 @@ int main() {
     }
 
     show("Scaled etalons in feature space", featurePlot(points));
-    show("Classified test objects", labelObjects(test, indexedTest, colors, labels, 2));
+    show("Classified test objects", labelObjects(test, indexedTest, colors, labels, 1));
     waitForKey();
 }

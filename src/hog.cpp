@@ -92,7 +92,7 @@ Histograms<36> normalizeCellHistograms(const Histograms<9>& histograms) {
 
 
 template <size_t BINS>
-cv::Mat visualizeLinearHistograms(const Histograms<BINS>& histograms, const size_t scale = 5) {
+cv::Mat visualizeLinearHistograms(const Histograms<BINS>& histograms, const size_t scale = 3) {
     const int cellsY = histograms.size();
     const int cellsX = histograms[0].size();
     cv::Mat vis(cellsY, cellsX * BINS, CV_64F);

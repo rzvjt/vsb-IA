@@ -18,7 +18,7 @@ cv::Mat labelObjects(
     const cv::Mat& indexed,
     const std::vector<cv::Scalar>& colors,
     const std::vector<std::string>& labels,
-    const int scale = 3
+    const int scale = 2
 );
 
 struct PlotPoint {
@@ -30,4 +30,4 @@ struct PlotPoint {
 
 // Scatter plot of points in the 2D feature space (F1 on x, F2 on y), with the
 // axes fitted to the points.
-cv::Mat featurePlot(const std::vector<PlotPoint>& points, const int size = 400);
+cv::Mat featurePlot(const std::vector<PlotPoint>& points, const int size = 300);
